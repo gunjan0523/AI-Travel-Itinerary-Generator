@@ -1,0 +1,11 @@
+# ============================================================
+# FILE: backend/requirements.txt
+# PURPOSE: Lists all Python packages your project needs.
+#          Install them all with: pip install -r requirements.txt
+# ============================================================
+fastapi==0.115.0
+uvicorn==0.30.6
+langchain==0.2.0
+langchain-groq==0.1.6
+python-dotenv==1.0.1
+pydantic==2.9.0

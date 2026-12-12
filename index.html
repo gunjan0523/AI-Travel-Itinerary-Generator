@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>✈️ GunGen AI — Travel Itinerary Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ===== HERO BANNER WITH DESTINATION IMAGES ===== -->
+  <div class="hero-banner">
+    <!-- Rotating travel photos as background -->
+    <div class="banner-slides">
+      <div class="banner-slide active" style="background-image: url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1400&q=80')"></div>
+      <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1400&q=80')"></div>
+      <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1548013146-72479768bada?w=1400&q=80')"></div>
+      <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=1400&q=80')"></div>
+    </div>
+    <!-- Dark gradient overlay so text is readable -->
+    <div class="banner-overlay"></div>
+
+    <!-- HEADER inside the banner -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">✈️</span>
+          <span class="logo-text">GunGen AI</span>
+        </div>
+        <button class="btn-history" onclick="toggleHistory()">
+          📜 Past Trips
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO TEXT inside the banner -->
+    <div class="hero-content">
+      <p class="hero-eyebrow">✨ Powered by AI</p>
+      <h1 class="hero-title">Plan Your Dream<br/><em>Trip in Seconds</em></h1>
+      <p class="hero-subtitle">
+        Destination, days, budget :-> we'll build a perfect 
+        day-by-day itinerary tailored just for you.
+      </p>
+
+      <!-- Popular destinations quick-picks -->
+      <div class="quick-dest">
+        <span class="quick-label">Popular:</span>
+        <button class="quick-btn" onclick="setDestination('Goa')">🏖️ Goa</button>
+        <button class="quick-btn" onclick="setDestination('Rajasthan')">🏰 Rajasthan</button>
+        <button class="quick-btn" onclick="setDestination('Kerala')">🌴 Kerala</button>
+        <button class="quick-btn" onclick="setDestination('Manali')">⛰️ Manali</button>
+        <button class="quick-btn" onclick="setDestination('Varanasi')">🪔 Varanasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+
+    <!-- ---- INPUT FORM CARD ---- -->
+    <section class="form-section">
+      <div class="form-card">
+        <h2 class="form-title">🗺️ Tell us about your trip</h2>
+
+        <!-- Row 1: Destination + Days -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="destination">🌍 Destination</label>
+            <input
+              type="text"
+              id="destination"
+              placeholder="e.g., Goa, Manali, Jaipur, Kerala"
+              autocomplete="off"
+            />
+          </div>
+          <div class="form-group form-group--small">
+            <label for="days">📅 Number of Days</label>
+            <input
+              type="number"
+              id="days"
+              placeholder="e.g., 5"
+              min="1"
+              max="14"
+            />
+          </div>
+        </div>
+
+        <!-- Row 2: Budget in Indian Rupees ₹ -->
+        <div class="form-group">
+          <label>💰 Budget Level <span class="label-hint">(per day in Indian Rupees)</span></label>
+          <div class="budget-options">
+            <label class="budget-card">
+              <input type="radio" name="budget" value="Budget (Under ₹1,500/day)" />
+              <span class="budget-label">
+                <span class="budget-emoji">🪙</span>
+                <span class="budget-name">Budget</span>
+                <span class="budget-desc">Under ₹1,500/day</span>
+              </span>
+            </label>
+            <label class="budget-card">
+              <input type="radio" name="budget" value="Mid-range (₹1,500–₹5,000/day)" checked />
+              <span class="budget-label">
+                <span class="budget-emoji">💵</span>
+                <span class="budget-name">Mid-range</span>
+                <span class="budget-desc">₹1,500–₹5,000/day</span>
+              </span>
+            </label>
+            <label class="budget-card">
+              <input type="radio" name="budget" value="Luxury (₹5,000+/day)" />
+              <span class="budget-label">
+                <span class="budget-emoji">💎</span>
+                <span class="budget-name">Luxury</span>
+                <span class="budget-desc">₹5,000+/day</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Row 3: Interests -->
+        <div class="form-group">
+          <label>🎯 Interests <span class="label-hint">(pick as many as you like)</span></label>
+          <div class="interests-grid">
+            <label class="interest-tag"><input type="checkbox" value="History & Culture"/> 🏛️ History & Culture</label>
+            <label class="interest-tag"><input type="checkbox" value="Food & Cuisine"/> 🍜 Food & Cuisine</label>
+            <label class="interest-tag"><input type="checkbox" value="Nature & Outdoors"/> 🌿 Nature & Outdoors</label>
+            <label class="interest-tag"><input type="checkbox" value="Art & Museums"/> 🎨 Art & Museums</label>
+            <label class="interest-tag"><input type="checkbox" value="Shopping"/> 🛍️ Shopping</label>
+            <label class="interest-tag"><input type="checkbox" value="Nightlife"/> 🎶 Nightlife</label>
+            <label class="interest-tag"><input type="checkbox" value="Adventure Sports"/> 🧗 Adventure</label>
+            <label class="interest-tag"><input type="checkbox" value="Relaxation & Spas"/> 🧘 Relaxation</label>
+            <label class="interest-tag"><input type="checkbox" value="Photography"/> 📸 Photography</label>
+            <label class="interest-tag"><input type="checkbox" value="Local Markets"/> 🏪 Local Markets</label>
+            <label class="interest-tag"><input type="checkbox" value="Temples & Spirituality"/> 🪔 Spirituality</label>
+            <label class="interest-tag"><input type="checkbox" value="Street Food"/> 🌮 Street Food</label>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button class="btn-generate" id="generateBtn" onclick="generateItinerary()">
+          <span id="btnText">✨ Generate My Itinerary</span>
+          <span id="btnLoader" class="hidden">
+            <span class="spinner"></span> Crafting your perfect trip…
+          </span>
+        </button>
+
+        <!-- Error message -->
+        <div class="error-box hidden" id="errorBox">
+          ⚠️ <span id="errorMsg"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- DESTINATION IMAGE STRIP ---- -->
+    <section class="dest-strip">
+      <h3 class="strip-title">🇮🇳 Popular Indian Destinations <span class="strip-hint">— click to auto-fill</span></h3>
+      <div class="dest-grid">
+        <div class="dest-card" onclick="setDestination('Goa')">
+          <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=400&q=80" alt="Goa"/>
+          <div class="dest-overlay"><div class="dest-name">Goa</div></div>
+        </div>
+        <div class="dest-card" onclick="setDestination('Jaipur')">
+          <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=400&q=80" alt="Jaipur"/>
+          <div class="dest-overlay"><div class="dest-name">Jaipur</div></div>
+        </div>
+        <div class="dest-card" onclick="setDestination('Kerala')">
+          <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=400&q=80" alt="Kerala"/>
+          <div class="dest-overlay"><div class="dest-name">Kerala</div></div>
+        </div>
+        <div class="dest-card" onclick="setDestination('Manali')">
+          <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=400&q=80" alt="Manali"/>
+          <div class="dest-overlay"><div class="dest-name">Manali</div></div>
+        </div>
+        <div class="dest-card" onclick="setDestination('Varanasi')">
+          <img src="https://images.unsplash.com/photo-1561361058-c24cecae35ca?w=400&q=80" alt="Varanasi"/>
+          <div class="dest-overlay"><div class="dest-name">Varanasi</div></div>
+        </div>
+        <div class="dest-card" onclick="setDestination('Darjeeling')">
+          <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=400&q=80" alt="Darjeeling"/>
+          <div class="dest-overlay"><div class="dest-name">Darjeeling</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- RESULT SECTION ---- -->
+    <section class="result-section hidden" id="resultSection">
+      <div class="result-card">
+        <div class="result-header">
+          <div>
+            <p class="result-label">Your AI-generated itinerary</p>
+            <h2 class="result-title" id="resultTitle">Your Trip</h2>
+          </div>
+          <button class="btn-copy" onclick="copyItinerary()">📋 Copy</button>
+        </div>
+        <div class="itinerary-content" id="itineraryContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== HISTORY SIDEBAR ===== -->
+  <div class="history-overlay hidden" id="historyOverlay" onclick="toggleHistory()"></div>
+  <aside class="history-panel hidden" id="historyPanel">
+    <div class="history-header">
+      <h3>📜 Past Trips</h3>
+      <button class="history-close" onclick="toggleHistory()">✕</button>
+    </div>
+    <div class="history-list" id="historyList">
+      <p class="history-empty">Loading history…</p>
+    </div>
+  </aside>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p>Built with ❤️ by Gunjan · Powered by LangChain + groq</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
