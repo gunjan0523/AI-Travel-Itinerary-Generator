@@ -1,146 +1,88 @@
 # ✈️ GunGen AI – Travel Itinerary Generator
 
-An AI-powered travel planning web application that generates personalized, day-by-day travel itineraries based on destination, budget, trip duration, and user interests.
+An AI-powered travel planning web application that creates personalized, day-by-day itineraries based on destination, trip duration, budget, and interests.
 
-## 🌍 About the Project
+## Features
+- AI-generated travel itineraries using the Groq API and Llama 3.3 70B Versatile model.
+- Destination, duration, budget, and interest-based trip customization.
+- Morning, afternoon, and evening activity suggestions, food recommendations, and travel tips.
+- Past-trip history.
 
-GunGen AI is designed to make travel planning easier, smarter, and more personalized.
+## Tech Stack
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Backend:** Python, FastAPI, Uvicorn
+- **LLM integration:** LangChain, Groq API (Llama 3.3 70B Versatile)
+- **Storage:** JSON file (demo storage)
 
-Users can enter their preferred destination, number of travel days, budget range, and interests. The application uses an AI-powered backend to generate a customized itinerary with daily activities, food recommendations, and practical travel tips.
-
-The application also provides a past-trips feature to access previously generated itineraries.
-
-## ✨ Key Features
-
-- **AI-Powered Itinerary Generation:** Creates personalized travel plans using an LLM.
-- **Destination-Based Planning:** Generate itineraries for your preferred destinations.
-- **Budget-Based Recommendations:** Supports budget, mid-range, and luxury travel preferences.
-- **Flexible Trip Duration:** Generate plans for trips of different lengths.
-- **Interest-Based Customization:** Supports history, culture, food, nature, photography, adventure, shopping, and more.
-- **Day-by-Day Planning:** Provides morning, afternoon, and evening activities.
-- **Food Recommendations:** Suggests local dishes and food experiences.
-- **Travel Tips:** Provides useful destination-specific tips.
-- **Past Trips History:** Stores and displays previously generated itineraries.
-
-## 🛠️ Technology Stack
-
-| Component | Technologies |
-|---|---|
-| Frontend | HTML5, CSS3, JavaScript |
-| Backend | Python, FastAPI |
-| AI Integration | LangChain, Groq API |
-| Language Model | Llama 3.3 70B Versatile |
-| Data Storage | JSON |
-
-## 🏗️ Project Architecture
-
+## Project Structure
 ```text
 AI-Travel-Itinerary-Generator/
-│
 ├── Frontend/
 │   ├── index.html
 │   ├── style.css
-│   └── script.js
-│
+│   ├── script.js
+│   └── config.js
 ├── Backend/
 │   ├── main.py
 │   ├── itinerary_generator.py
 │   ├── storage.py
 │   ├── requirements.txt
+│   ├── .python-version
 │   └── itineraries.json
-│
 ├── .gitignore
 └── README.md
 ```
 
-## ⚙️ How It Works
-
-1. Users enter their destination and travel preferences.
-2. The frontend sends the trip details to the FastAPI backend.
-3. The backend processes the request using LangChain.
-4. Groq API connects to the Llama 3.3 70B Versatile model to generate the itinerary.
-5. The generated itinerary is returned to the frontend.
-6. The application saves generated itineraries and displays past trips.
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Python 3.10 or above
-- A Groq API key
-- Web browser
-
-### 1. Clone the Repository
-
+## Run Locally
+### 1. Backend
 ```bash
-git clone https://github.com/YOUR-USERNAME/AI-Travel-Itinerary-Generator.git
-```
-
-### 2. Navigate to the Backend
-
-```bash
-cd AI-Travel-Itinerary-Generator/Backend
-```
-
-### 3. Install Dependencies
-
-```bash
+cd Backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
-
-### 4. Configure Environment Variables
-
-Create a `.env` file inside the Backend folder:
-
+Create `Backend/.env` (never commit this file):
 ```env
 GROQ_API_KEY=your_groq_api_key
+FRONTEND_URLS=http://127.0.0.1:5500,http://localhost:5500
 ```
-
-Never upload your `.env` file or expose your API key publicly.
-
-### 5. Start the Backend
-
+Start the API from the `Backend` directory:
 ```bash
 uvicorn main:app --reload
 ```
+API docs: http://localhost:8000/docs
 
-The backend will run at:
+### 2. Frontend
+Open `Frontend/index.html` with VS Code Live Server or another static web server. `Frontend/config.js` defaults to `http://localhost:8000`.
 
-`http://localhost:8000`
+## Deploy
+This is a split frontend/backend application, so deploy the two folders separately:
 
-API documentation:
+### Backend – Render
+- Create a new **Web Service** from this GitHub repository.
+- Set **Root Directory** to `Backend`.
+- **Build Command:** `pip install -r requirements.txt`
+- **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
+- Add environment variable `GROQ_API_KEY` with your newly generated Groq API key.
+- After deploying the frontend, set `FRONTEND_URLS` to your Vercel site URL (for example, `https://your-project.vercel.app`).
 
-`http://localhost:8000/docs`
+### Frontend – Vercel
+- Import this GitHub repository into Vercel.
+- Set **Root Directory** to `Frontend`.
+- Select **Other** as the framework preset; no build command is needed.
+- Set the output directory to `.` if prompted.
+- After Render is deployed, update `Frontend/config.js` so `window.API_BASE_URL` contains your Render service URL, then commit and push the change.
 
-### 6. Launch the Frontend
+## Important Notes
+- Never commit `.env`, API keys, or other credentials. If a key was ever included in a shared ZIP or repository, revoke it and create a replacement before deployment.
+- The current history implementation stores data in a local JSON file. On typical free cloud hosting, local files may be temporary and can be reset when the service restarts or redeploys. Use a managed database for durable, multi-user history.
+- The app makes AI requests using your Groq API key. Monitor usage and set provider-side limits where available.
 
-Open `Frontend/index.html` in your browser after configuring the frontend API URL to point to your running backend.
+## Author
+**Gunjan Walke** – Information Technology Undergraduate
 
-## 🔌 API Endpoints
+GitHub: https://github.com/YOUR-USERNAME
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/generate` | Generates a personalized travel itinerary |
-| GET | `/history` | Retrieves previously generated itineraries |
-
-## ☁️ Deployment
-
-The application uses separate hosting services:
-
-- **Frontend:** Vercel
-- **Backend:** Render
-- **Source Code:** GitHub
-
-Live Demo: ADD-YOUR-VERCEL-URL
-
-## 🔮 Future Enhancements
-
-- Interactive maps and route recommendations.
-- Real-time weather integration.
-- Hotel and transportation recommendations.
-- Improved itinerary personalization.
-- Persistent cloud-based storage for trip history.
-
-
-
-*Built with creativity and a passion for AI-powered applications.*
+---
+⭐ If you find this project interesting, consider starring the repository.
